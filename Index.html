@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>KYZO MODS PANEL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: #fff;
+}
+
+header {
+    background: #101010;
+    border-bottom: 1px solid #292929;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #ff2638;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff2638;
+}
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+      radial-gradient(ellipse at center, #3c1017 0%, #160b0d 40%, #090909 75%);
+}
+
+.hero h1 {
+    font-size: clamp(34px, 7vw, 62px);
+    color: #ff2638;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ccc;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #ed1c2e;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #bd1021;
+    transform: translateY(-2px);
+}
+
+.section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #ff2638;
+}
+
+.products {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #ff2638;
+    transform: translateY(-5px);
+}
+
+.product-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #999;
+    font-size: 13px;
+    min-height: 35px;
+}
+
+.price {
+    color: #ff2638;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.cart-box {
+    background: #151515;
+    border: 1px solid #292929;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #333;
+}
+
+.remove {
+    color: #ff2638;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 23px;
+    margin-top: 20px;
+}
+
+.total span {
+    color: #ff2638;
+}
+
+.empty {
+    color: #999;
+    text-align: center;
+    padding: 20px;
+}
+
+.about {
+    text-align: center;
+    background: #111;
+}
+
+.about p {
+    color: #aaa;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+footer {
+    background: #050505;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #292929;
+    color: #888;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer span {
+    color: #ff2638;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 11px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KYZO MODS</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Store</a>
+        <a href="#cart">Cart</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <h1>KYZO MODS PANEL</h1>
+
+    <p>
+      Premium iOS Panels. Fast and secure checkout.
+    </p>
+
+    <a href="#products" class="btn">
+        EXPLORE STORE
+    </a>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+    <h2 class="section-title">
+        OUR <span>PRODUCTS</span>
+    </h2>
+
+    <div class="products" id="productList"></div>
+
+</section>
+
+<!-- CART -->
+
+<section class="section" id="cart">
+
+    <h2 class="section-title">
+        YOUR <span>CART</span>
+    </h2>
+
+    <div class="cart-box">
+
+        <div id="cartItems">
+            <div class="empty">
+                Your cart is empty.
+            </div>
+        </div>
+
+        <h3 class="total">
+            Total: ₹<span id="total">0</span>
+        </h3>
+
+        <button class="btn"
+            style="width:100%;margin-top:20px"
+            onclick="checkout()">
+            PROCEED TO CHECKOUT
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <h2 class="section-title">
+        ABOUT <span>KYZO MODS</span>
+    </h2>
+
+    <p>
+      Welcome to KYZO MODS PANEL.
+      Explore our legitimate iOS setup,
+      customization and support services.
+      We aim to provide a clean shopping
+      experience and reliable customer support.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3><span>KYZO MODS PANEL</span></h3>
+
+    <p>Premium iOS Panels</p>
+
+    <p>© 2026 KYZO MODS. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// PRODUCT DATABASE
+
+const products = [
+    {
+        id: 1,
+        name: "iOS Setup Service",
+        description: "Personalized iOS setup assistance.",
+        price: 199,
+        icon: "📱"
+    },
+    {
+        id: 2,
+        name: "iOS Customization",
+        description: "Device personalization support.",
+        price: 299,
+        icon: "⚙️"
+    },
+    {
+        id: 3,
+        name: "Premium Support",
+        description: "Priority technical support service.",
+        price: 499,
+        icon: "👑"
+    }
+];
+
+// CART
+
+let cart = [];
+
+// DISPLAY PRODUCTS
+
+function displayProducts() {
+
+    const list = document.getElementById("productList");
+
+    list.innerHTML = products.map(product => `
+        <div class="card">
+
+            <div class="product-icon">
+                ${product.icon}
+            </div>
+
+            <h3>${product.name}</h3>
+
+            <p>${product.description}</p>
+
+            <div class="price">
+                ₹${product.price}
+            </div>
+
+            <button class="btn"
+                onclick="addToCart(${product.id})">
+                ADD TO CART
+            </button>
+
+        </div>
+    `).join("");
+}
+
+// ADD TO CART
+
+function addToCart(id) {
+
+    const product = products.find(p => p.id === id);
+
+    if (!product) return;
+
+    cart.push(product);
+
+    updateCart();
+}
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+}
+
+// UPDATE CART
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    const totalElement =
+        document.getElementById("total");
+
+    if (cart.length === 0) {
+
+        container.innerHTML =
+            '<div class="empty">Your cart is empty.</div>';
+
+    } else {
+
+        container.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+
+                <span>
+                    ${item.name} - ₹${item.price}
+                </span>
+
+                <button class="remove"
+                    onclick="removeItem(${index})">
+                    REMOVE
+                </button>
+
+            </div>
+        `).join("");
+
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price, 0
+    );
+
+    totalElement.textContent = total;
+}
+
+// CHECKOUT DEMO
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+    }
+
+    alert(
+      "Checkout is currently in demo mode. " +
+      "A secure payment gateway and server-side " +
+      "order verification must be configured."
+    );
+}
+
+// INITIALIZE
+
+displayProducts();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
